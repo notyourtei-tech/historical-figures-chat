@@ -31,9 +31,12 @@ npm run dev
 
 [Playwright テスト](e2e/critical.spec.ts) で、幅 320 px での長文表示、履歴パネルのキーボードフォーカス、同意の有無、利用制限後の再試行を確認します。アクセシビリティの自動検査も含みます。
 
+Jest が [TypeScript の設定ファイル](jest.config.ts) を読み込むには `ts-node` が必要です。現在の依存関係には含まれていないため、以下の手順ではプロジェクトの設定に追加せずローカルにインストールします。
+
 ```sh
 npm run lint
 npm run typecheck
+npm install --no-save --package-lock=false ts-node
 npm test -- --runInBand
 npm run build
 npm run test:e2e:install

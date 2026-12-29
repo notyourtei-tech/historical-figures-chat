@@ -31,12 +31,11 @@ For model-backed replies, copy [.env.example](.env.example) to `.env.local`, set
 
 The [Playwright suite](e2e/critical.spec.ts) tests long messages at 320 px, keyboard focus in the history drawer, consent and recovery after rate limits. It also runs automated accessibility checks.
 
-Jest reads [its TypeScript configuration](jest.config.ts) through `ts-node`. The current dependency list omits it, so the commands below install it locally without saving it to the project.
+The development dependencies include `ts-node` for [Jest's TypeScript configuration](jest.config.ts). Run these checks after `npm ci` to match the Node.js 20 CI environment.
 
 ```sh
 npm run lint
 npm run typecheck
-npm install --no-save --package-lock=false ts-node
 npm test -- --runInBand
 npm run build
 npm run test:e2e:install

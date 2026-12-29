@@ -31,12 +31,11 @@ npm run dev
 
 [Playwright 测试](e2e/critical.spec.ts)覆盖 320 像素窄屏下的长消息、历史抽屉的键盘焦点、隐私同意和限流后的重试，还包含自动化无障碍检查。
 
-Jest 需要 `ts-node` 读取 [TypeScript 配置](jest.config.ts)。当前依赖清单未包含它，以下命令会在本地临时安装，保持项目依赖清单不变。
+开发依赖已包含 [Jest 配置](jest.config.ts)所需的 `ts-node`。在与 CI 相同的 Node.js 20 环境中执行 `npm ci` 后，即可运行以下检查。
 
 ```sh
 npm run lint
 npm run typecheck
-npm install --no-save --package-lock=false ts-node
 npm test -- --runInBand
 npm run build
 npm run test:e2e:install
